@@ -160,7 +160,13 @@ under-evidenced, and the published site shows the wrong syllabus for it.
 
 **Fix needed:** source the real Principles-I outline.
 
-## B2. `PHY-102` CLOs are duplicated in `data.json`
+## B2. `PHY-102` CLOs are duplicated in `data.json` — fixed 2026-12-01
+
+**Status: fixed.** The cause is in the source: `Qalam_CLOs.xlsx` lists PHY-102
+for batch 2025F twice, under semester 2 (rows 149-153) and again under
+semester 1 (rows 180-184). `excel_to_json.py` now skips a CLO code already
+seen for the same course, and the duplicates were removed from `data.json`.
+The semester-1 rows are still in the Qalam export and should be removed there.
 
 **Severity: medium.**
 

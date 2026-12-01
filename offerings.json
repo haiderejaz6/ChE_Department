@@ -1081,7 +1081,7 @@
    "lab": 1,
    "source": "qalam",
    "cohort": "ChE18",
-   "clos": 10,
+   "clos": 5,
    "outline": "PHY-102",
    "category": "Service",
    "clo_status": "available"
@@ -1488,7 +1488,7 @@
    "lab": 1,
    "source": "S27",
    "cohort": "ChE19",
-   "clos": 10,
+   "clos": 5,
    "clo_code": "PHY-102",
    "outline": "PHY-102",
    "category": "Service",

@@ -816,6 +816,13 @@ def main():
                 "clos":     [],
             }
 
+        # Qalam sometimes lists the same course twice for one batch (PHY-102
+        # appears under semester 1 and semester 2). Keep the first copy of
+        # each CLO so the duplicate does not double-weight the course.
+        if clo_code and any(c["code"] == clo_code for c in courses_map[code]["clos"]):
+            print(f"  skipped duplicate {code} {clo_code} (semester {semester})")
+            continue
+
         if clo_code:
             courses_map[code]["clos"].append({
                 "code": clo_code, "plo": plo,
