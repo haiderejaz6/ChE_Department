@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Entry point: open THIS file in Protege (File > Open). It imports the whole
+  model; catalog-v001.xml in this folder resolves every import to a local file.
+-->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://nust.edu.pk/scme/che-full">
+
+<owl:Ontology rdf:about="http://nust.edu.pk/scme/che-full">
+  <rdfs:comment>ChE curriculum ontology, full model: OBE layer (courses, CLOs, PLOs, taxonomy levels) joined to the ChE knowledge graph (knowledge areas, units, topics) through course-unit mappings.</rdfs:comment>
+  <owl:imports rdf:resource="http://nust.edu.pk/scme/che-obe-core"/>
+  <owl:imports rdf:resource="http://nust.edu.pk/scme/che-curriculum-ontology"/>
+  <owl:imports rdf:resource="http://nust.edu.pk/scme/che-knowledge"/>
+  <owl:imports rdf:resource="http://nust.edu.pk/scme/che-mapping"/>
+</owl:Ontology>
+
+</rdf:RDF>

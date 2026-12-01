@@ -1,0 +1,7 @@
+# CQ1 How many CLOs map to each PLO? (PLO coverage)
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?plo ?title (COUNT(?clo) AS ?clos) WHERE {
+  ?plo a :PLO ; :ploText ?title .
+  OPTIONAL { ?clo :cloMapsToPLO ?plo . }
+} GROUP BY ?plo ?title ORDER BY DESC(?clos)

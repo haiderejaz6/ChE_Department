@@ -1,0 +1,7 @@
+# CQ2 How many CLOs fall in each OBE taxonomy domain (Cognitive / Affective / Psychomotor)?
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?domain (COUNT(?clo) AS ?clos) WHERE {
+  ?clo :cloAtTaxonomyLevel ?lvl .
+  ?lvl :taxonomyDomain ?domain .
+} GROUP BY ?domain ORDER BY DESC(?clos)

@@ -1,0 +1,10 @@
+# CQ12 Where is a unit taught below the Bloom level the discipline expects? (cognitive domain only)
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?course ?unitId ?taught ?expected WHERE {
+  ?m :mappingCourse ?course ; :mappingUnit ?u ; :mappingTaxonomyLevel ?lt .
+  ?u :kId ?unitId ; :expectedTaxonomyLevel ?le .
+  ?lt :taxonomyRank ?taught ; :taxonomyDomain "Cognitive" .
+  ?le :taxonomyRank ?expected ; :taxonomyDomain "Cognitive" .
+  FILTER (?taught < ?expected)
+} ORDER BY ?unitId
