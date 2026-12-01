@@ -1,0 +1,82 @@
+{
+  "schema": "offerings-source/1",
+  "note": "Hand-transcribed from the department's Fall 2026 UG ChE timetable (xlsx, one sheet per section) and the Spring 2027 course loading (pdf). Lec/Lab are credit hours as printed. 'prereq' is copied as printed, typos included. Instructor names are deliberately left out: this file is published on GitHub Pages. Earlier terms (Fall 2025, Spring 2026) are not listed here; build_offerings.py derives them from the Qalam CLO export.",
+  "sources": {
+    "F26": "UG_ChE Timetable_Fall 2026.xlsx (semester commences 07 Sep 2026)",
+    "S27": "Spring 2027 Course Loading.pdf"
+  },
+  "terms": [
+    {"id": "F26", "label": "Fall 2026",   "ay": "2026-27", "season": "Fall"},
+    {"id": "S27", "label": "Spring 2027", "ay": "2026-27", "season": "Spring"}
+  ],
+  "offerings": [
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "CH-113",   "title": "Inorganic & Organic Chemistry",          "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "CHE-103",  "title": "Chemical Engineering Principles-I",      "lec": 2, "lab": 0},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "HU-101",   "title": "Islamic Studies",                        "lec": 2, "lab": 0},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "HU-131",   "title": "Understanding of Quran-I",               "lec": 0, "lab": 1},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "CS-117",   "title": "Applications of ICT",                    "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "ME-105",   "title": "Workshop Practice",                      "lec": 0, "lab": 1},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "MATH-101", "title": "Calculus and Analytical Geometry",       "lec": 3, "lab": 0},
+    {"term": "F26", "batch": "2026F", "semester": 1, "code": "HU-114",   "title": "Functional English",                     "lec": 3, "lab": 0},
+
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "MATH-121", "title": "Linear Algebra & ODEs",                  "lec": 3, "lab": 0},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "CHE-214",  "title": "Fluid Mechanics-I",                      "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "CHE-226",  "title": "Programming & Data Science",             "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "CHE-223",  "title": "Chemical Engineering Thermodynamics-I",  "lec": 2, "lab": 0},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "CHE-222",  "title": "Chemical Engineering Principles-II",     "lec": 2, "lab": 0, "prereq": "CHE-103"},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "CCE-401",  "title": "Civic and Community Engagement",         "lec": 1, "lab": 1},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "MSE-226",  "title": "Engineering Materials",                  "lec": 2, "lab": 0},
+    {"term": "F26", "batch": "2025F", "semester": 3, "code": "HU-107",   "title": "Pakistan Studies",                       "lec": 2, "lab": 0},
+
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "CHE-333",  "title": "Fuels and Energy",                       "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "CHE-232",  "title": "Fluid Mechanics-II",                     "lec": 2, "lab": 0, "prereq": "CHE-214"},
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "MATH-351", "title": "Numerical Methods",                      "lec": 3, "lab": 0},
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "CHE-332",  "title": "Chemical Engineering Thermodynamics-II", "lec": 3, "lab": 1, "prereq": "CHE-223"},
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "EE-331",   "title": "Applied Electrical Engineering",         "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2024F", "semester": 5, "code": "CHE-345",  "title": "Transport Phenomena",                    "lec": 3, "lab": 0, "prereq": "CHE-220"},
+
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-423",  "title": "Fuel Engineering",                       "lec": 3, "lab": 1},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-451",  "title": "Chemical Engineering Plant Design",      "lec": 3, "lab": 0, "prereq": "CHE-202 & CHE344"},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-498",  "title": "Final Year Plant Design Project-I",      "lec": 0, "lab": 2, "prereq": "Co-req CHE-451"},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-452",  "title": "Chemical Process Design & Simulation",   "lec": 2, "lab": 1},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CCE-401",  "title": "Civic and Community Engagement",         "lec": 1, "lab": 1},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-442",  "title": "Membrane Technology",                    "lec": 3, "lab": 0, "elective": "Elective (one of three)"},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-350",  "title": "Petroleum Refinery Process",             "lec": 3, "lab": 0, "elective": "Elective (one of three)"},
+    {"term": "F26", "batch": "2023F", "semester": 7, "code": "CHE-464",  "title": "Computational Fluid Dynamics in Chemical Engineering", "lec": 3, "lab": 0, "elective": "Elective (one of three)"},
+
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "CH-114",   "title": "Physical and Analytical Chemistry",      "lec": 2, "lab": 1},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "HU-127",   "title": "Ideology and Constitution of Pakistan",  "lec": 2, "lab": 0},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "PHY-102",  "title": "Applied Physics",                        "lec": 2, "lab": 1},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "QR-100",   "title": "Quantitative Reasoning-I",               "lec": 3, "lab": 0, "flag": "The loading skips Sr. No. 04 for this batch; a course may be missing from the list."},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "ENGL-101", "title": "Expository Writing",                     "lec": 3, "lab": 0},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "CHE-115",  "title": "Chemical Process Industries",            "lec": 3, "lab": 0},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "HU-132",   "title": "Understanding of Quran-II",              "lec": 0, "lab": 1},
+    {"term": "S27", "batch": "2026F", "semester": 2, "code": "ME-124",   "title": "Engineering Drawing and Graphics",       "lec": 0, "lab": 1},
+
+    {"term": "S27", "batch": "2025F", "semester": 4, "code": "QR-101",   "title": "Quantitative Reasoning-II",              "lec": 3, "lab": 0, "prereq": "QR-100"},
+    {"term": "S27", "batch": "2025F", "semester": 4, "code": "CHE-220",  "title": "Mass Transfer",                          "lec": 3, "lab": 1},
+    {"term": "S27", "batch": "2025F", "semester": 4, "code": "CHE-242",  "title": "Heat Transfer",                          "lec": 3, "lab": 1},
+    {"term": "S27", "batch": "2025F", "semester": 4, "code": "CHE-346",  "title": "Particulate Technology",                 "lec": 3, "lab": 1},
+    {"term": "S27", "batch": "2025F", "semester": 4, "code": "MATH-243", "title": "Vector Calculus",                        "lec": 3, "lab": 0},
+
+    {"term": "S27", "batch": "2024F", "semester": 6, "code": "CHE-323",  "title": "Instrumentation and Process Control",    "lec": 3, "lab": 1},
+    {"term": "S27", "batch": "2024F", "semester": 6, "code": "CHE-347",  "title": "Chemical Reaction Engineering",          "lec": 3, "lab": 1},
+    {"term": "S27", "batch": "2024F", "semester": 6, "code": "CHE-341",  "title": "Separation Processes",                   "lec": 3, "lab": 1, "prereq": "CHE-241 Mass Transfer"},
+    {"term": "S27", "batch": "2024F", "semester": 6, "code": "ECO-130",  "title": "Engineering Economics",                  "lec": 2, "lab": 0, "elective": "Social Science Elective"},
+    {"term": "S27", "batch": "2024F", "semester": 6, "code": "HU-222",   "title": "Professional Ethics",                    "lec": 2, "lab": 0, "elective": "Arts and Humanities Elective"},
+
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "OTM-456",  "title": "Production and Operations Management",   "lec": 3, "lab": 0},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-425",  "title": "Maintenance and Process Safety",         "lec": 3, "lab": 0},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-499",  "title": "Final Year Design Project-II",           "lec": 0, "lab": 4},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-465",  "title": "Data Science and Machine Learning in Chemical Engineering", "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)"},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-482",  "title": "Natural Gas Engineering",                "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)", "clo_code": "CHE-484", "note": "New code for Natural Gas Engineering; its CLOs are still filed under CHE-484 in Qalam."},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "ENE-306",  "title": "Fundamentals of Environmental Engineering", "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)"},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "HU-115",   "title": "Principles of Sociology",                "lec": 3, "lab": 0, "elective": "Social Science Elective-III"}
+  ],
+  "code_renames": {
+    "CHE-484": "CHE-482"
+  },
+  "extra_outline_aliases": {
+    "CHE-232": "CHE-224"
+  }
+}

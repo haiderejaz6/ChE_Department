@@ -127,3 +127,37 @@ Three levels, following the ACM/IEEE scheme the term "knowledge unit" comes from
   approximate one. Review these: they are how you find holes in the reference.
 - Everything is written `pending_validation`. This is a first pass for faculty
   review, not ground truth on its own.
+
+---
+
+# Term-by-term course loading (`offerings.json`)
+
+The **Course Loading** tab shows which courses each batch takes in each term,
+across two academic years, so the eight semesters of each year give the full
+four-year programme.
+
+```
+data.json (Qalam batch + semester)  ─┐
+offerings_2026_27.json (timetable)  ─┼─> build_offerings.py ──> ../offerings.json
+outline_aliases.json, ../courses/   ─┘
+```
+
+```bash
+python pipeline/build_offerings.py
+```
+
+* **AY 2025-26** is derived from the Qalam CLO export: a course's batch and
+  semester fix the term it ran in. Courses with no CLOs in Qalam are missing.
+* **AY 2026-27** is hand-transcribed into `offerings_2026_27.json` from the
+  Fall 2026 timetable and the Spring 2027 course loading. To add a later
+  year, add its terms and offerings to a file in the same shape.
+* For each offering the script records CLO count, outline file (direct or
+  aliased), and whether the course is new, moved, or dropped compared with
+  the same semester a year earlier. It also marks every course without CLOs in Qalam
+  `clo_status: "pending"` and lists them under `pending_clos`, to be
+  added later.
+* `code_renames` maps old Qalam codes to current ones (CHE-484 is now
+  CHE-482 Natural Gas Engineering); CLOs are still looked up by the old code.
+
+`excel_to_json.py` does not touch `offerings.json`; re-run `build_offerings.py`
+after regenerating `data.json` so the CLO flags stay current.
