@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://nust.edu.pk/scme/che-obe-core" uri="che-obe-core.owl"/>
+    <uri name="http://nust.edu.pk/scme/che-curriculum-ontology" uri="../pipeline/che_curriculum.owl"/>
+    <uri name="http://nust.edu.pk/scme/che-knowledge" uri="che-knowledge.owl"/>
+    <uri name="http://nust.edu.pk/scme/che-mapping" uri="che-mapping.owl"/>
+</catalog>

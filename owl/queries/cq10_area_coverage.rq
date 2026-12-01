@@ -1,0 +1,8 @@
+# CQ10 For each reference knowledge area, how many courses cover at least one of its units?
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?areaId ?area (COUNT(DISTINCT ?course) AS ?courses) (COUNT(DISTINCT ?unit) AS ?unitsCovered) WHERE {
+  ?a a :ReferenceKnowledgeArea ; :kId ?areaId ; :kName ?area .
+  ?unit :unitInArea ?a .
+  ?course :courseCoversUnit ?unit .
+} GROUP BY ?areaId ?area ORDER BY ?areaId

@@ -1,0 +1,7 @@
+# CQ7 Which PLOs are carried by fewer than 6 CLOs? (accreditation gap check)
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?plo ?title (COUNT(?clo) AS ?clos) WHERE {
+  ?plo a :PLO ; :ploText ?title .
+  OPTIONAL { ?clo :cloMapsToPLO ?plo . }
+} GROUP BY ?plo ?title HAVING (COUNT(?clo) < 6) ORDER BY ?clos

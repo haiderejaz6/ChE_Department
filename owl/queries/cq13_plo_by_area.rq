@@ -1,0 +1,9 @@
+# CQ13 OBE x knowledge graph: CLOs per PLO and reference knowledge area, joined through the course.
+# Rows with high counts show which knowledge areas carry which outcomes; empty cells are the interesting ones.
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?plo ?areaId (COUNT(DISTINCT ?clo) AS ?clos) WHERE {
+  ?course :hasCLO ?clo ; :courseCoversUnit ?u .
+  ?clo :cloMapsToPLO ?plo .
+  ?u :unitInArea ?a . ?a :kId ?areaId .
+} GROUP BY ?plo ?areaId ORDER BY ?plo ?areaId

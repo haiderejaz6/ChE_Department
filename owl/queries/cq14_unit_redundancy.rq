@@ -1,0 +1,7 @@
+# CQ14 Which knowledge units are taught as a primary unit by three or more courses? (possible redundancy)
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?unitId ?unit (COUNT(DISTINCT ?course) AS ?courses) WHERE {
+  ?m :mappingCourse ?course ; :mappingUnit ?u ; :mappingDepth "primary" .
+  ?u :kId ?unitId ; :kName ?unit .
+} GROUP BY ?unitId ?unit HAVING (COUNT(DISTINCT ?course) >= 3) ORDER BY DESC(?courses)

@@ -1,0 +1,8 @@
+# CQ11 Which core knowledge units does no course cover? (candidate curriculum gaps)
+PREFIX : <http://nust.edu.pk/scme/che-curriculum-ontology#>
+
+SELECT ?unitId ?unit ?areaId WHERE {
+  ?u a :KnowledgeUnit ; :kId ?unitId ; :kName ?unit ; :isCoreUnit true ; :unitInArea ?a .
+  ?a :kId ?areaId .
+  FILTER NOT EXISTS { ?course :courseCoversUnit ?u . }
+} ORDER BY ?unitId
