@@ -153,8 +153,11 @@ python pipeline/build_offerings.py
   year, add its terms and offerings to a file in the same shape.
 * For each offering the script records CLO count, outline file (direct or
   aliased), and whether the course is new, moved, or dropped compared with
-  the same semester a year earlier. It also prints the courses offered in
-  2026-27 that still have no CLOs in Qalam.
+  the same semester a year earlier. It also marks every course without CLOs in Qalam
+  `clo_status: "pending"` and lists them under `pending_clos`, to be
+  added later.
+* `code_renames` maps old Qalam codes to current ones (CHE-484 is now
+  CHE-482 Natural Gas Engineering); CLOs are still looked up by the old code.
 
 `excel_to_json.py` does not touch `offerings.json`; re-run `build_offerings.py`
 after regenerating `data.json` so the CLO flags stay current.

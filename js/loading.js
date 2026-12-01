@@ -30,13 +30,14 @@ function ldChip(o, opts = {}) {
   const tip = [
     `<div class="th">${escH(o.code)} · ${escH(o.title)}</div>`,
     `<div class="tm">${o.lec}+${o.lab} credit hours · batch ${escH(o.batch)} (${escH(o.cohort)})</div>`,
-    `<div class="tm">${o.clos ? `${o.clos} CLOs in Qalam${o.clo_code && o.clo_code !== o.code ? ` (as ${escH(o.clo_code)})` : ""}` : "No CLOs in Qalam yet"}</div>`,
+    `<div class="tm">${o.clos ? `${o.clos} CLOs in Qalam${o.clo_code && o.clo_code !== o.code ? ` (as ${escH(o.clo_code)})` : ""}` : "CLOs pending — to be added in Qalam"}</div>`,
     `<div class="tm">${o.outline ? `Outline: courses/${escH(o.outline)}.md — click to open` : "No course outline in the repo"}</div>`,
     o.elective ? `<div class="tm">${escH(o.elective)}</div>` : "",
     o.prereq ? `<div class="tm">Pre-requisite as printed: ${escH(o.prereq)}</div>` : "",
     o.also_in_semester ? `<div class="tm">Also offered in semester ${o.also_in_semester}</div>` : "",
     opts.dropped ? `<div class="tm" style="color:#dc2626;">Not offered in this semester in 2026-27</div>` : "",
     o.flag ? `<div class="tm" style="color:#d97706;">⚑ ${escH(o.flag)}</div>` : "",
+    o.note ? `<div class="tm">${escH(o.note)}</div>` : "",
   ].join("");
   const click = o.outline ? `onclick="openMdModal('${escA(o.outline)}','${escA(o.title)}')"` : "";
   return `<span class="${cls}" ${click} data-tip="${escA(tip)}"
@@ -105,8 +106,8 @@ function renderLoading() {
     <div class="ld-note"><h3>Changes from 2025-26 to 2026-27</h3><ul>
       ${ch.map(c => `<li>Semester ${c.semester} · <code>${escH(c.code)}</code> ${escH(c.title)} <span class="mu">— ${label(c)}</span></li>`).join("") || "<li class='mu'>None</li>"}
     </ul></div>
-    <div class="ld-note"><h3>Offered in 2026-27 without CLOs in Qalam</h3><ul>
-      ${(LOAD.missing_clos_2026_27 || []).map(c => `<li><code>${escH(c.code)}</code> ${escH(c.title)}</li>`).join("") || "<li class='mu'>None</li>"}
+    <div class="ld-note"><h3>CLOs pending (to be added)</h3><ul>
+      ${(LOAD.pending_clos || []).map(c => `<li><code>${escH(c.code)}</code> ${escH(c.title)}</li>`).join("") || "<li class='mu'>None</li>"}
     </ul></div>
   </div>
   <p class="ld-src">Fall 2025 and Spring 2026 are read from the Qalam CLO export, so a course that had no CLOs entered there is missing from those terms.

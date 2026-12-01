@@ -65,6 +65,8 @@ def enrich(o: dict) -> dict:
     o["clo_code"] = clo_code if c else None
     o["outline"] = outline if outline in OUTLINE_FILES else None
     o["category"] = "ChE" if code.startswith("CHE-") else "Service"
+    # A course with no CLOs in Qalam is marked pending, to be added later.
+    o["clo_status"] = "available" if c else "pending"
     return o
 
 
@@ -73,9 +75,10 @@ offerings = []
 for c in DATA["courses"]:
     if not c.get("batch") or not c.get("semester"):
         continue
+    new_code = SRC.get("code_renames", {}).get(c["code"], c["code"])
     offerings.append({
         "term": term_of(c["batch"], c["semester"]), "batch": c["batch"],
-        "semester": c["semester"], "code": c["code"], "title": c["title"],
+        "semester": c["semester"], "code": new_code, "clo_code": c["code"], "title": c["title"],
         "lec": c.get("lec", 0), "lab": c.get("lab", 0), "source": "qalam",
     })
 
@@ -140,8 +143,9 @@ out = {
                 **SRC["sources"]},
     "terms": [term_label(t) for t in terms],
     "offerings": sorted(offerings, key=lambda o: (o["term"], o["semester"], o["code"])),
+    "code_renames": SRC.get("code_renames", {}),
     "changes": sorted(changes, key=lambda c: (c["semester"], c["change"], c["code"])),
-    "missing_clos_2026_27": [{"code": c, "title": t} for c, t in missing_clos],
+    "pending_clos": [{"code": c, "title": t} for c, t in missing_clos],
 }
 (ROOT / "offerings.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -150,6 +154,6 @@ for c in out["changes"]:
     extra = (f" (was semester {c['prev_semester']})" if c.get("prev_semester")
              else f" (also in semester {c['also_in_semester']})" if c.get("also_in_semester") else "")
     print(f"  sem {c['semester']}: {c['change']:7s} {c['code']:9s} {c['title']}{extra}")
-print("Offered in 2026-27 without CLOs in Qalam:")
-for c in out["missing_clos_2026_27"]:
+print("CLOs pending (offered in 2026-27, not in Qalam yet):")
+for c in out["pending_clos"]:
     print(f"  {c['code']:9s} {c['title']}")

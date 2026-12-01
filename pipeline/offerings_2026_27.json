@@ -69,10 +69,13 @@
     {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-425",  "title": "Maintenance and Process Safety",         "lec": 3, "lab": 0},
     {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-499",  "title": "Final Year Design Project-II",           "lec": 0, "lab": 4},
     {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-465",  "title": "Data Science and Machine Learning in Chemical Engineering", "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)"},
-    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-482",  "title": "Natural Gas Engineering",                "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)", "clo_code": "CHE-484", "flag": "Printed as CHE-482; Qalam lists Natural Gas Engineering as CHE-484. Treated as the same course until confirmed."},
+    {"term": "S27", "batch": "2023F", "semester": 8, "code": "CHE-482",  "title": "Natural Gas Engineering",                "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)", "clo_code": "CHE-484", "note": "New code for Natural Gas Engineering; its CLOs are still filed under CHE-484 in Qalam."},
     {"term": "S27", "batch": "2023F", "semester": 8, "code": "ENE-306",  "title": "Fundamentals of Environmental Engineering", "lec": 3, "lab": 0, "elective": "Technical Elective-II (one of three)"},
     {"term": "S27", "batch": "2023F", "semester": 8, "code": "HU-115",   "title": "Principles of Sociology",                "lec": 3, "lab": 0, "elective": "Social Science Elective-III"}
   ],
+  "code_renames": {
+    "CHE-484": "CHE-482"
+  },
   "extra_outline_aliases": {
     "CHE-232": "CHE-224"
   }
