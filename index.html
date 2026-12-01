@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/dashboard.css">
 <link rel="stylesheet" href="css/graph.css">
+<link rel="stylesheet" href="css/loading.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/suggest.css">
 </head>
@@ -38,6 +39,7 @@
 <div class="mobile-nav" id="mobile-nav">
   <button class="tab-btn active" id="mnbtn-graph"    onclick="switchTab('graph');closeNav()">🗂 Curriculum Graph</button>
   <button class="tab-btn"        id="mnbtn-dash"     onclick="switchTab('dash');closeNav()">📊 OBE Dashboard</button>
+  <button class="tab-btn"        id="mnbtn-load"     onclick="switchTab('load');closeNav()">📅 Course Loading</button>
   <a class="tab-btn" href="reference/">📐 ChE Reference ↗</a>
   <a class="tab-btn" href="ontology/">🧭 ChE Ontology (research) ↗</a>
   <div class="mobile-nav-filters" id="mobile-filters"></div>
@@ -47,6 +49,7 @@
 <div class="tabbar">
   <button class="tab-btn active" id="tbtn-graph"    onclick="switchTab('graph')">🗂 Curriculum Graph</button>
   <button class="tab-btn"        id="tbtn-dash"     onclick="switchTab('dash')">📊 OBE Dashboard</button>
+  <button class="tab-btn"        id="tbtn-load"     onclick="switchTab('load')">📅 Course Loading</button>
   <div class="vsep" style="margin:0 .6rem;"></div>
   <div class="tabbar-filters" id="filters"></div>
 </div>
@@ -150,6 +153,28 @@
     </div>
   </div><!-- /tab-dash -->
 
+  <!-- ── COURSE LOADING TAB ── -->
+  <div id="tab-load" class="hidden">
+    <div class="ld-head">
+      <h2>Course Loading by Term</h2>
+      <div class="ld-toggle">
+        <button class="fbtn active" data-v="semester" onclick="setLoadView('semester')">By semester</button>
+        <button class="fbtn" data-v="cohort" onclick="setLoadView('cohort')">By batch</button>
+      </div>
+    </div>
+    <p class="ld-sub">Every course the BE ChE batches take, term by term, across two academic years. Together the eight semesters of each year make up the full four-year programme; compare a semester across years, or follow one batch through it. Click a course with an outline to read it.</p>
+    <div class="ld-legend">
+      <span class="ld-chip clos">CLOs</span> has CLOs in Qalam
+      <span class="ld-chip outline">outline</span> outline only
+      <span class="ld-chip none">none</span> neither yet
+      <span class="ld-chip clos">X<span class="ld-tag new">new</span></span> new to the semester
+      <span class="ld-chip clos">X<span class="ld-tag moved">from S6</span></span> moved
+      <span class="ld-chip clos dropped">X</span> not offered next year
+      <span class="ld-chip clos">X<span class="ld-flag">⚑</span></span> needs checking
+    </div>
+    <div id="ld-body"></div>
+  </div><!-- /tab-load -->
+
 </div><!-- /body-wrap -->
 
 <div id="tip"></div>
@@ -228,6 +253,7 @@
 <script src="js/shared.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/graph.js"></script>
+<script src="js/loading.js"></script>
 <script src="js/suggest.js"></script>
 <script>init();</script>
 </body>

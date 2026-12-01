@@ -21,7 +21,7 @@ async function init() {
 ================================================================ */
 window.switchTab = function(tab) {
   activeTab = tab;
-  ["dash","graph"].forEach(t => {
+  ["dash","graph","load"].forEach(t => {
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==tab);
     document.getElementById("tbtn-"+t).classList.toggle("active", t===tab);
     const mb = document.getElementById("mnbtn-"+t);
@@ -29,6 +29,7 @@ window.switchTab = function(tab) {
   });
   if (tab === "graph")    { buildCurriculumGraph(); }
   if (tab === "dash")     { renderDash(); setDashView(dashView); }
+  if (tab === "load")     { buildLoading(); }
 };
 
 /* ================================================================
